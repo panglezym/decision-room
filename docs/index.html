@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Decision Room · Make a prediction. Keep the original. Score it later.</title><style>:root{--bg:#f4f4ec;--grid:#d6ded2;--paper:#fffef9;--tint:#f5f6ef;--bar:#edefe6;--ink:#1f302b;--ink2:#546860;--edge:#acb9ae;--line:#d6dfd4;--g:#086d52;--mint:#e1f3e6;--red:#aa4123;--orange:#fce7d8;--gold:#875611;--sand:#fff0cf;--mono:ui-monospace,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color-scheme:light}
+html.dark{--bg:#0e1916;--grid:#243832;--paper:#182621;--tint:#1b2e28;--bar:#21372f;--ink:#f4f6ed;--ink2:#b3c8bd;--edge:#637f73;--line:#385048;--g:#82e4b8;--mint:#214b38;--red:#ffaf89;--orange:#492e21;--gold:#ffd081;--sand:#493820;color-scheme:dark}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{background:radial-gradient(var(--grid) 1px,transparent 1px) 0 0/12px 12px,var(--bg);color:var(--ink);margin:0;font:15px/1.5 var(--sans);overflow-wrap:anywhere}
+header,main{width:min(1088px,94%);margin:auto}
+header,.brand,.row,nav,.chrome,.dots,.hero,footer,.toolbar,.group,.spread{display:flex;align-items:center;gap:10px;min-width:0}
+header,.spread,.chrome,footer,.toolbar,.hero{justify-content:space-between}
+.row,.group,.spread,.toolbar,footer{flex-wrap:wrap}
+header{height:72px}.brand{font:700 20px var(--mono);letter-spacing:-1px}.brand i{font:700 18px/32px var(--mono);background:#086d52;color:white;padding:0 7px;border-radius:6px}nav{gap:7px}
+main{background:var(--paper);border:1px solid var(--ink);border-radius:14px;box-shadow:4px 5px #21383130;overflow:hidden;margin-bottom:30px}
+button,input,textarea,select{font:600 13px/1.45 var(--mono);color:var(--ink);background:var(--paper);border:1px solid var(--edge);border-radius:6px;min-width:0;max-width:100%;padding:8px 12px}
+button,select,summary{cursor:pointer}button:hover:not(:disabled),button.active{border-color:var(--g);color:var(--g);background:var(--mint)}
+button:disabled{cursor:default;opacity:.48}
+.primary,button[aria-pressed=true]{background:var(--g);color:var(--paper);border-color:var(--g)}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+#theme{font-size:20px;padding:3px 8px;background:none;border:none}input,textarea{width:100%;font-weight:400;font-size:14px}textarea{resize:vertical;line-height:1.65;tab-size:2}
+label{display:block;color:var(--ink2);font:600 12px/1.6 var(--mono);min-width:0}
+label input,label textarea,label select{display:block;margin-top:5px}
+.chrome,footer{font:12px var(--mono);background:var(--bar);color:var(--ink2);padding:0 20px}.chrome{height:37px;border-bottom:1px solid var(--edge)}
+.dots{gap:7px;width:72px}.dots i{width:11px;height:11px;border-radius:50%;background:#f16e56}.dots i+i{background:#efb64d}.dots i:last-child{background:#58bd77}
+.live{color:var(--g);font-size:11px;letter-spacing:.7px}.hero{background:linear-gradient(115deg,var(--paper) 56%,var(--tint));padding:14px 44px;min-height:175px}.intro{width:65%}.prompt,.hero p,small,.muted,.label,.pill,pre,code,.num,summary,.fine{font-family:var(--mono)}
+.prompt,.hero p{font-size:14px;color:var(--ink2)}.prompt b{color:var(--g)}.prompt:after{content:"";display:inline-block;width:8px;height:14px;vertical-align:middle;margin-left:6px;background:var(--g)}
+h1,h2,h3,p{margin:0}h1{font-size:0;color:var(--g);margin:12px 0 7px}h1 svg{width:100%;max-width:495px}.art{width:30%;max-width:292px}
+.toolbar{background:var(--tint);border-block:1px solid var(--line);padding:12px 40px}
+section{padding:23px 40px}.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}.split>*{min-width:0}
+small,.muted,.label,.pill,.fine{color:var(--ink2);font-size:12px;line-height:1.55}.label{text-transform:uppercase;letter-spacing:.6px;font-weight:600}.pill{display:inline-block;font-weight:650;border-radius:4px;padding:3px 7px;background:var(--bar)}
+.good{color:var(--g)}.bad{color:var(--red)}.warn{color:var(--gold)}.pill.good,.positive{background:var(--mint)}.pill.bad,.negative,#error{background:var(--orange)}.pill.warn{background:var(--sand)}
+h2{font-size:26px;letter-spacing:-.8px;line-height:1.23}h3{font-size:17px;letter-spacing:-.3px}
+.box{padding:17px 19px;border:1px solid var(--line);border-radius:8px;min-width:0}.soft{background:var(--tint)}
+.line{border-top:1px solid var(--line);padding:12px 0}.rule{border-top:1px dashed var(--edge);padding:15px 0}
+.stack>*+*{margin-top:13px}.tiny{font-size:11px;padding:5px 8px}.num{font-weight:700;letter-spacing:-1px;font-size:28px;line-height:1.35}
+pre{font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--tint);border:1px solid var(--line);border-radius:6px;padding:14px;margin:10px 0;max-height:340px;overflow:auto}
+summary{font-weight:600;font-size:13px}details p{color:var(--ink2);margin:10px 0;max-width:80ch}#help{padding:16px 0;margin:0 40px;border-top:1px solid var(--line)}footer{min-height:41px;padding:12px 40px;border-top:1px solid var(--line)}
+#error{color:var(--red);padding:12px 40px;font-weight:600}
+.bar{height:10px;background:var(--bar);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}td,th{border-bottom:1px solid var(--line);padding:10px 6px}th{color:var(--ink2);font:600 12px var(--mono)}.scroll{overflow:auto}
+@media(max-width:850px){.hero,.toolbar,section,footer,#error{padding-inline:20px}#help{margin-inline:20px}.split{gap:15px}.hero p{font-size:12px}}
+@media(max-width:690px){header{height:auto;min-height:58px;gap:4px;padding:10px 0;flex-wrap:wrap}.brand{font-size:15px;gap:5px}.brand i{font-size:14px;line-height:24px;padding:0 5px}nav{gap:4px}nav button,#theme{padding:6px;font-size:11px}#theme{font-size:17px}.chrome{font-size:10px;padding-inline:12px;height:30px}.dots{gap:4px;width:50px}.dots i{width:8px;height:8px}.live{font-size:9px}.hero{padding:14px;min-height:120px;gap:5px}.hero p{font:11px/1.4 var(--sans)}.intro{width:65%}.art{width:34%}.prompt{font-size:10px}.prompt:after{height:10px;width:6px}h1{margin:9px 0 6px}.toolbar,footer,section,#error{padding:13px}#help{margin-inline:13px}.split{grid-template-columns:1fr}.box{padding:13px}h2{font-size:22px}.num{font-size:23px}footer,small,.fine,.muted,.pill{font-size:11px}button,input,textarea,select{font-size:12px;padding:8px}.row,.toolbar,.group,.spread{gap:7px}table{font-size:13px}td,th{padding:8px 4px}}
+@media(max-width:400px){.brand i{display:none}.brand{font-size:14px}.chrome{font-size:9px}.toolbar .group{gap:4px}nav button{font-size:10px}}
+#room h2{font-size:30px;margin:8px 0}.prob{font:700 36px/1.2 var(--mono);letter-spacing:-2px;color:var(--g)}.case:nth-child(2) .prob{color:var(--gold)}.case:nth-child(2) .bar i{background:#dfa446}.case .bar{height:13px}.case p{font-size:14px}.case h3{font-size:19px}.case{padding:20px}.score{font:700 21px var(--mono)}.settle{border-top:1px dashed var(--edge);padding-top:17px}.settle input,.probability{flex:1;min-width:170px}.sub{font-size:14px;color:var(--ink2)}.stamp{font:12px var(--mono);color:var(--ink2)}#room .split{gap:16px}#room textarea{min-height:80px}.result{background:var(--mint);padding:15px 18px;border-radius:7px}.result p{margin-top:5px}.case label{display:block}.case .label{margin-bottom:4px}
+@media(max-width:690px){#room h2{font-size:24px}.case{padding:14px}.toolbar button{font-size:11px}.settle input{flex-basis:100%}}
+</style></head>
+<body><header><div class="brand"><i>&gt;_</i>Decision Room</div>
+<nav><button id="theme" aria-label="Switch color theme">◐</button><button id="export">↓ Export JSON</button><button class="primary" id="action">Import</button></nav></header>
+<main><div class="chrome"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><span>decision-room / v0.1.0</span><span class="live">● OFFLINE</span></div>
+<div class="hero"><div class="intro"><div class="prompt"><b>~ ❯</b> open forecast.json</div><h1><svg viewBox="0 0 71 9" role="img" aria-label="Decision Room" shape-rendering="crispEdges"><defs><path id="pixel" d="M0 0h1v1h-1ZM1 0h1v1h-1ZM2 0h1v1h-1ZM3 0h1v1h-1ZM0 1h1v1h-1ZM1 1h1v1h-1ZM3 1h1v1h-1ZM4 1h1v1h-1ZM0 2h1v1h-1ZM1 2h1v1h-1ZM3 2h1v1h-1ZM4 2h1v1h-1ZM0 3h1v1h-1ZM1 3h1v1h-1ZM3 3h1v1h-1ZM4 3h1v1h-1ZM0 4h1v1h-1ZM1 4h1v1h-1ZM3 4h1v1h-1ZM4 4h1v1h-1ZM0 5h1v1h-1ZM1 5h1v1h-1ZM3 5h1v1h-1ZM4 5h1v1h-1ZM0 6h1v1h-1ZM1 6h1v1h-1ZM2 6h1v1h-1ZM3 6h1v1h-1ZM7 2h1v1h-1ZM8 2h1v1h-1ZM9 2h1v1h-1ZM6 3h1v1h-1ZM7 3h1v1h-1ZM9 3h1v1h-1ZM10 3h1v1h-1ZM6 4h1v1h-1ZM7 4h1v1h-1ZM8 4h1v1h-1ZM9 4h1v1h-1ZM10 4h1v1h-1ZM6 5h1v1h-1ZM7 5h1v1h-1ZM7 6h1v1h-1ZM8 6h1v1h-1ZM9 6h1v1h-1ZM10 6h1v1h-1ZM13 2h1v1h-1ZM14 2h1v1h-1ZM15 2h1v1h-1ZM16 2h1v1h-1ZM12 3h1v1h-1ZM13 3h1v1h-1ZM12 4h1v1h-1ZM13 4h1v1h-1ZM12 5h1v1h-1ZM13 5h1v1h-1ZM13 6h1v1h-1ZM14 6h1v1h-1ZM15 6h1v1h-1ZM16 6h1v1h-1ZM19 0h1v1h-1ZM20 0h1v1h-1ZM19 2h1v1h-1ZM20 2h1v1h-1ZM19 3h1v1h-1ZM20 3h1v1h-1ZM19 4h1v1h-1ZM20 4h1v1h-1ZM19 5h1v1h-1ZM20 5h1v1h-1ZM19 6h1v1h-1ZM20 6h1v1h-1ZM23 2h1v1h-1ZM24 2h1v1h-1ZM25 2h1v1h-1ZM26 2h1v1h-1ZM22 3h1v1h-1ZM23 3h1v1h-1ZM23 4h1v1h-1ZM24 4h1v1h-1ZM25 4h1v1h-1ZM25 5h1v1h-1ZM26 5h1v1h-1ZM22 6h1v1h-1ZM23 6h1v1h-1ZM24 6h1v1h-1ZM25 6h1v1h-1ZM29 0h1v1h-1ZM30 0h1v1h-1ZM29 2h1v1h-1ZM30 2h1v1h-1ZM29 3h1v1h-1ZM30 3h1v1h-1ZM29 4h1v1h-1ZM30 4h1v1h-1ZM29 5h1v1h-1ZM30 5h1v1h-1ZM29 6h1v1h-1ZM30 6h1v1h-1ZM33 2h1v1h-1ZM34 2h1v1h-1ZM35 2h1v1h-1ZM32 3h1v1h-1ZM33 3h1v1h-1ZM35 3h1v1h-1ZM36 3h1v1h-1ZM32 4h1v1h-1ZM33 4h1v1h-1ZM35 4h1v1h-1ZM36 4h1v1h-1ZM32 5h1v1h-1ZM33 5h1v1h-1ZM35 5h1v1h-1ZM36 5h1v1h-1ZM33 6h1v1h-1ZM34 6h1v1h-1ZM35 6h1v1h-1ZM38 2h1v1h-1ZM39 2h1v1h-1ZM40 2h1v1h-1ZM41 2h1v1h-1ZM38 3h1v1h-1ZM39 3h1v1h-1ZM41 3h1v1h-1ZM42 3h1v1h-1ZM38 4h1v1h-1ZM39 4h1v1h-1ZM41 4h1v1h-1ZM42 4h1v1h-1ZM38 5h1v1h-1ZM39 5h1v1h-1ZM41 5h1v1h-1ZM42 5h1v1h-1ZM38 6h1v1h-1ZM39 6h1v1h-1ZM41 6h1v1h-1ZM42 6h1v1h-1ZM47 0h1v1h-1ZM48 0h1v1h-1ZM49 0h1v1h-1ZM50 0h1v1h-1ZM47 1h1v1h-1ZM48 1h1v1h-1ZM50 1h1v1h-1ZM51 1h1v1h-1ZM47 2h1v1h-1ZM48 2h1v1h-1ZM50 2h1v1h-1ZM51 2h1v1h-1ZM47 3h1v1h-1ZM48 3h1v1h-1ZM49 3h1v1h-1ZM50 3h1v1h-1ZM47 4h1v1h-1ZM48 4h1v1h-1ZM49 4h1v1h-1ZM47 5h1v1h-1ZM48 5h1v1h-1ZM49 5h1v1h-1ZM50 5h1v1h-1ZM47 6h1v1h-1ZM48 6h1v1h-1ZM50 6h1v1h-1ZM51 6h1v1h-1ZM54 2h1v1h-1ZM55 2h1v1h-1ZM56 2h1v1h-1ZM53 3h1v1h-1ZM54 3h1v1h-1ZM56 3h1v1h-1ZM57 3h1v1h-1ZM53 4h1v1h-1ZM54 4h1v1h-1ZM56 4h1v1h-1ZM57 4h1v1h-1ZM53 5h1v1h-1ZM54 5h1v1h-1ZM56 5h1v1h-1ZM57 5h1v1h-1ZM54 6h1v1h-1ZM55 6h1v1h-1ZM56 6h1v1h-1ZM60 2h1v1h-1ZM61 2h1v1h-1ZM62 2h1v1h-1ZM59 3h1v1h-1ZM60 3h1v1h-1ZM62 3h1v1h-1ZM63 3h1v1h-1ZM59 4h1v1h-1ZM60 4h1v1h-1ZM62 4h1v1h-1ZM63 4h1v1h-1ZM59 5h1v1h-1ZM60 5h1v1h-1ZM62 5h1v1h-1ZM63 5h1v1h-1ZM60 6h1v1h-1ZM61 6h1v1h-1ZM62 6h1v1h-1ZM65 2h1v1h-1ZM66 2h1v1h-1ZM68 2h1v1h-1ZM65 3h1v1h-1ZM66 3h1v1h-1ZM67 3h1v1h-1ZM68 3h1v1h-1ZM69 3h1v1h-1ZM65 4h1v1h-1ZM67 4h1v1h-1ZM69 4h1v1h-1ZM65 5h1v1h-1ZM67 5h1v1h-1ZM69 5h1v1h-1ZM65 6h1v1h-1ZM67 6h1v1h-1ZM69 6h1v1h-1Z"/><pattern id="scan" width="1" height=".333" patternUnits="userSpaceOnUse"><path d="M0 0h1v.09H0Z" fill="white" opacity=".24"/></pattern></defs><use href="#pixel" x=".32" y=".4" fill="currentColor" opacity=".2"/><use href="#pixel" fill="currentColor"/><use href="#pixel" fill="url(#scan)"/></svg></h1><p>Make a prediction. Keep the original. Score it later.</p></div><svg viewBox="0 0 110 61" class="art" aria-hidden="true" shape-rendering="crispEdges"><path d="M7 56h98v2h-98Z" fill="#667b6e" stroke="none" stroke-width="0"/><path d="M13 58h87v1h-87Z" fill="#98a49a" stroke="none" stroke-width="0"/><path d="M8 15h7v1h-7Z" fill="#56b98b" stroke="none" stroke-width="0"/><path d="M11 12h1v7h-1Z" fill="#56b98b" stroke="none" stroke-width="0"/><path d="M96 10h7v1h-7Z" fill="#ed8450" stroke="none" stroke-width="0"/><path d="M99 7h1v7h-1Z" fill="#ed8450" stroke="none" stroke-width="0"/><path d="M88 23h7v1h-7Z" fill="#56b98b" stroke="none" stroke-width="0"/><path d="M91 20h1v7h-1Z" fill="#56b98b" stroke="none" stroke-width="0"/><path d="M19 6h7v1h-7Z" fill="#ed8450" stroke="none" stroke-width="0"/><path d="M22 3h1v7h-1Z" fill="#ed8450" stroke="none" stroke-width="0"/><path d="M16 22h29v30h-29Z" fill="#928d7e" stroke="#233933" stroke-width="1.5"/><path d="M12 19h29v30h-29Z" fill="#fff8db" stroke="#233933" stroke-width="1.5"/><path d="M15 22h23v20h-23Z" fill="#233933" stroke="none" stroke-width="0"/><path d="M16 23h21v18h-21Z" fill="#164d3e" stroke="none" stroke-width="0"/><path d="M16 45h5v1h-5Z" fill="#56b98b" stroke="none" stroke-width="0"/><path d="M31 45h6v1h-6Z" fill="#233933" stroke="none" stroke-width="0"/><path d="M16 49h22v3h-22Z" fill="#d3c9ac" stroke="#233933" stroke-width="1"/><path d="M72 22h29v30h-29Z" fill="#928d7e" stroke="#233933" stroke-width="1.5"/><path d="M68 19h29v30h-29Z" fill="#fff8db" stroke="#233933" stroke-width="1.5"/><path d="M71 22h23v20h-23Z" fill="#233933" stroke="none" stroke-width="0"/><path d="M72 23h21v18h-21Z" fill="#164d3e" stroke="none" stroke-width="0"/><path d="M72 45h5v1h-5Z" fill="#56b98b" stroke="none" stroke-width="0"/><path d="M87 45h6v1h-6Z" fill="#233933" stroke="none" stroke-width="0"/><path d="M72 49h22v3h-22Z" fill="#d3c9ac" stroke="#233933" stroke-width="1"/><path d="M19 29l5 5 10-9" fill="none" stroke="#adf4c9" stroke-width="2"/><path d="M75 26l12 10m0-10L75 36" fill="none" stroke="#f8be66" stroke-width="2"/><path d="M27 19V12H80V19M54 14V46" fill="none" stroke="#233933" stroke-width="1.5"/><path d="M54 1L65 12 54 23 43 12Z" fill="#f8be66" stroke="#233933" stroke-width="1.5"/><path d="M51 10V7H57V11H54V14M54 16V18" fill="none" stroke="#233933" stroke-width="1.5"/><path d="M41 46h26v9h-26Z" fill="#d3c9ac" stroke="#233933" stroke-width="1.5"/><path d="M44 49h12v2h-12Z" fill="#233933" stroke="none" stroke-width="0"/><path d="M61 49h3v2h-3Z" fill="#56b98b" stroke="none" stroke-width="0"/></svg></div>
+<div id="error" role="alert" hidden></div>
+<div class="toolbar"><div class="group"><button id="example">Sample forecast</button><button id="finished">Scored example</button></div><div class="group"><span class="pill" id="status"></span><button class="primary" id="new">+ New question</button></div></div>
+<section id="room" class="stack"></section>
+<input hidden type="file" accept=".json" id="file">
+<script type="application/json" id="samples">[{"schema": "decision-room/v1", "sample": true, "lockedAt": "2026-10-31T18:00:00.000Z", "question": "Will November net sales reach $17,000?", "rule": "Sum paid minus refunds for all November orders. Resolve Yes at $17,000 or more.", "due": "2026-12-01", "forecasts": [{"name": "Growth", "probability": 75, "evidence": "October net sales were $15,200. A larger order pipeline could lift the total.", "counter": "Reconsider if November payments stay below $17,000."}, {"name": "Operations", "probability": 35, "evidence": "Crossing the threshold requires $1,800 more than October. Refunds may absorb the gain.", "counter": "Reconsider if payments pass $19,000 and refunds stay below $2,000."}], "commitment": "6d41c155d83df1a46421457d6442e12194f6db9f76a3fc544806e6145f70b8e6"}, {"schema": "decision-room/v1", "sample": true, "lockedAt": "2026-10-31T18:00:00.000Z", "question": "Will November net sales reach $17,000?", "rule": "Sum paid minus refunds for all November orders. Resolve Yes at $17,000 or more.", "due": "2026-12-01", "forecasts": [{"name": "Growth", "probability": 75, "evidence": "October net sales were $15,200. A larger order pipeline could lift the total.", "counter": "Reconsider if November payments stay below $17,000."}, {"name": "Operations", "probability": 35, "evidence": "Crossing the threshold requires $1,800 more than October. Refunds may absorb the gain.", "counter": "Reconsider if payments pass $19,000 and refunds stay below $2,000."}], "commitment": "6d41c155d83df1a46421457d6442e12194f6db9f76a3fc544806e6145f70b8e6", "outcome": {"yes": true, "source": "Fictional orders.csv \u00b7 November payments $19,800 less $2,500 in refunds equal $17,300.", "recordedAt": "2026-12-01T12:00:00.000Z"}, "receipt": "7de6b3f4db2251757e5ffbaf74376828acd5136ccd755aea972a860c7606852f"}]</script>
+
+<details id="help"><summary>How scoring works</summary><p>Each forecaster gives an independent probability for the same Yes outcome. These probabilities do not have to sum to 100%. The Brier score is the squared distance between the forecast as a fraction and the outcome, with Yes = 1 and No = 0. Lower is better. One observation cannot establish calibration.</p>
+<p>Lock before 00:00 UTC on the selected date. Resolve at or after that time. The app uses the device clock. The sample is a fictional historical replay with simulated timestamps. Export a locked JSON file before leaving the tab. Import it to resolve later.</p>
+<p>Keep a separate copy of the original fingerprint. SHA-256 can reveal changes against that copy. It cannot prove identity or when a prediction was made. Anyone with the file can recompute a hash. The export includes every field.</p>
+<p>PolyForm Noncommercial 1.0.0 · Commercial use requires separate permission.</p></details>
+<footer><span>Decision Room · v0.1.0</span><span>No uploads · No API key</span></footer></main><script>'use strict';
+const Room=(()=>{
+  const ensure=(ok,msg)=>{if(!ok)throw Error(msg);};
+  function text(x,max=500){
+    ensure(typeof x==='string'&&x.trim()&&x.length<=max,'Fill in all fields within the length limits.');
+    return x.trim();
+  }
+  function draft(d){
+    ensure(d&&Array.isArray(d.forecasts)&&d.forecasts.length===2,'Supply two forecasts.');
+    const question=text(d.question,200),rule=text(d.rule),due=text(d.due,10);
+    const date=Date.parse(due+'T00:00:00Z');
+    ensure(/^20\d\d-\d\d-\d\d$/.test(due)&&Number.isFinite(date)&&new Date(date).toISOString().slice(0,10)===due,'Use a valid UTC date in 2000–2099.');
+    const forecasts=d.forecasts.map(f=>{
+      ensure(f&&Number.isInteger(f.probability)&&f.probability>=0&&f.probability<=100,'Enter a whole probability from 0 to 100.');
+      return {name:text(f.name,40),probability:f.probability,evidence:text(f.evidence),counter:text(f.counter)};
+    });
+    ensure(forecasts[0].name.toLowerCase()!==forecasts[1].name.toLowerCase(),'Choose two distinct names.');
+    return {question,rule,due,forecasts};
+  }
+  const instant=x=>typeof x==='string'&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x;
+  async function hash(payload){
+    const bytes=new TextEncoder().encode(JSON.stringify(payload));
+    const digest=await globalThis.crypto.subtle.digest('SHA-256',bytes);
+    return Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
+  }
+  const boundary=d=>Date.parse(d.due+'T00:00:00Z');
+  async function lock(input,now=new Date().toISOString(),sample=false){
+    const d=draft(input);
+    ensure(instant(now)&&Date.parse(now)<boundary(d),'Lock forecasts before the decision date at 00:00 UTC.');
+    const payload={schema:'decision-room/v1',sample,lockedAt:now,...d};
+    return {...payload,commitment:await hash(payload)};
+  }
+  async function resolve(record,yes,source,now=new Date().toISOString()){
+    ensure(record&&!Object.hasOwn(record,'outcome'),'This record already has an outcome.');
+    const base=await verifyLock(record);
+    ensure(typeof yes==='boolean','Select Yes or No.');
+    ensure(instant(now)&&Date.parse(now)>=boundary(base),'Wait until the decision date at 00:00 UTC.');
+    const outcome={yes,source:text(source),recordedAt:now};
+    return {...base,outcome,receipt:await hash({commitment:base.commitment,outcome})};
+  }
+  async function verifyLock(r){
+    ensure(r&&r.schema==='decision-room/v1'&&typeof r.sample==='boolean','Invalid Decision Room file.');
+    const sealed=await lock(r,r.lockedAt,r.sample);
+    ensure(sealed.commitment===r.commitment,'Forecast fingerprint mismatch. Check the original file.');
+    return sealed;
+  }
+  async function verify(r){
+    const base=await verifyLock(r);
+    if(!Object.hasOwn(r,'outcome')){
+      ensure(!Object.hasOwn(r,'receipt'),'Missing outcome.');return base;
+    }
+    ensure(r.outcome&&instant(r.outcome.recordedAt),'Missing outcome timestamp.');
+    const confirmed=await resolve(base,r.outcome.yes,r.outcome.source,r.outcome.recordedAt);
+    ensure(confirmed.receipt===r.receipt,'Outcome fingerprint mismatch.');
+    return confirmed;
+  }
+  function score(r){
+    ensure(r.outcome&&typeof r.outcome.yes==='boolean','Record an outcome first.');
+    return r.forecasts.map(f=>({name:f.name,brier:(f.probability-(r.outcome.yes?100:0))**2/10000}));
+  }
+  return {draft,lock,resolve,verify,score,boundary};
+})();
+if(typeof module!=='undefined')module.exports=Room;
+</script><script>'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+function error(text=''){$('error').textContent=text;$('error').hidden=!text;}
+function guard(fn){return async(...args)=>{try{error();await fn(...args);}catch(e){error(e.message||'Operation failed. Check your input.');}};}
+function download(name,data){
+  const link=document.createElement('a'),raw=typeof data==='string'?data:JSON.stringify(data,null,2)+'\n';
+  link.href=URL.createObjectURL(new Blob([raw],{type:name.endsWith('.json')?'application/json':'text/plain;charset=utf-8'}));
+  link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1200);
+}
+function fileInput(id,fn){
+  $(id).onchange=guard(async()=>{const file=$(id).files[0];$(id).value='';if(!file)return;
+    if(file.size>1024*1024)throw Error('Choose a file up to 1 MiB.');
+    await fn((await file.text()).replace(/^\uFEFF/,''));});
+}
+$('theme').onclick=()=>document.documentElement.classList.toggle('dark');
+let record;
+const samples=JSON.parse($('samples').textContent);
+const output=$('room');
+const show=guard(async r=>{
+  const v=await Room.verify(r);
+  record=v;
+  $('export').disabled=false;
+  const scores=v.outcome?Room.score(v):null;
+  $('status').textContent=(v.sample?'Fictional · ':'')+(scores?'Scored':'Locked');
+  const cards=v.forecasts.map((f,i)=>'<article class="box case stack"><div class="spread"><h3>'+esc(f.name)+'</h3><strong class="prob">'+f.probability+'%</strong></div><div class="bar"><i style="width:'+f.probability+'%"></i></div><div><div class="label">Reasoning</div><p>'+esc(f.evidence)+'</p></div><div><div class="label">What would change my mind</div><p>'+esc(f.counter)+'</p></div>'+(scores?'<div class="spread line"><span class="muted">Brier score</span><strong class="score">'+scores[i].brier.toFixed(4)+'</strong></div>':'')+'</article>').join('');
+  const due=Date.now()>=Room.boundary(v);
+  const verdict=scores?(scores[0].brier===scores[1].brier?'Tie':esc(scores[0].brier<scores[1].brier?scores[0].name:scores[1].name)+' was closer'):'';
+  const resolution=scores?'<div class="result"><h3>Outcome · '+(v.outcome.yes?'Yes':'No')+' · '+verdict+'</h3><p>'+esc(v.outcome.source)+'</p><small>Recorded '+esc(v.outcome.recordedAt)+' · Lower Brier score wins this round</small></div>':
+    '<div class="stack settle"><div class="spread"><h3>Record the outcome</h3>'+(v.sample?'<button id="reveal" class="tiny">Use sample result</button>':'')+'</div>'+(due?'<div class="row"><select id="yes" aria-label="Actual outcome"><option value="">Outcome</option><option value="yes">Yes</option><option value="no">No</option></select><input id="source" maxlength="500" aria-label="Evidence source" placeholder="Cite the result and its source"><button class="primary" id="resolve">Score forecasts</button></div>':'<div class="muted">Scoring opens on '+v.due+' at 00:00 UTC. Export now and import the file when ready.</div>')+'</div>';
+  output.innerHTML='<div class="spread"><span class="label">Probability of Yes</span><span class="pill good">Due '+v.due+' · UTC</span></div><h2>'+esc(v.question)+'</h2><p class="sub">'+esc(v.rule)+'</p><div class="split">'+cards+'</div>'+resolution+
+    '<details class="rule"><summary>Forecast fingerprint · '+v.commitment.slice(0,12)+'</summary><p class="stamp">Locked '+v.lockedAt+'<br>SHA-256 · '+v.commitment+'</p></details><p class="fine">This tab has no autosave. Export before switching records or leaving.</p>';
+  if($('reveal'))$('reveal').onclick=()=>show(samples[1]);
+  if($('resolve'))$('resolve').onclick=guard(async()=>{
+    if(!$('yes').value)throw Error('Select Yes or No.');
+    await show(await Room.resolve(v,$('yes').value==='yes',$('source').value));
+  });
+});
+function editor(){
+  error();record=null;$('export').disabled=true;$('status').textContent='Draft';
+  const date=new Date(Date.now()+7*86400000).toISOString().slice(0,10);
+  output.innerHTML='<h2>Define a yes or no question</h2><label>Question<input id="question" maxlength="200" placeholder="Will the trial reach 100 active users?"></label><label>Resolution rule<input id="rule" maxlength="500" placeholder="Specify the metric, source and threshold"></label><label>Decision date · 00:00 UTC<input id="due" type="date" value="'+date+'"></label><div class="split">'+[0,1].map(i=>'<div class="box stack"><label>Forecaster<input id="name'+i+'" maxlength="40" value="Team '+(i?'B':'A')+'"></label><label>Probability of Yes (%)<input id="p'+i+'" type="number" min="0" max="100" value="'+(i?35:65)+'"></label><label>Supporting evidence<textarea id="e'+i+'" maxlength="500"></textarea></label><label>What would change your mind?<textarea id="c'+i+'" maxlength="500"></textarea></label></div>').join('')+'</div><div class="spread"><small>After locking, export the JSON file to keep your original forecast.</small><button class="primary" id="lock">Lock forecasts</button></div>';
+  $('lock').onclick=guard(async()=>{
+    const forecasts=[0,1].map(i=>({name:$('name'+i).value,probability:$('p'+i).valueAsNumber,evidence:$('e'+i).value,counter:$('c'+i).value}));
+    await show(await Room.lock({question:$('question').value,rule:$('rule').value,due:$('due').value,forecasts}));
+  });
+}
+function replace(action){
+  if((record?.sample||confirm('Switch records? Unsaved entries in this tab will be lost.')))action();
+}
+$('new').onclick=()=>replace(editor);
+$('example').onclick=()=>replace(()=>show(samples[0]));
+$('finished').onclick=()=>replace(()=>show(samples[1]));
+$('action').onclick=()=>$('file').click();
+fileInput('file',async text=>{const r=await Room.verify(JSON.parse(text));replace(()=>show(r));});
+$('export').onclick=()=>download(record.outcome?'scored.json':'locked.json',record);
+show(samples[0]);
+</script></body></html>

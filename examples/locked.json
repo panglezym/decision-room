@@ -1,0 +1,23 @@
+{
+  "schema": "decision-room/v1",
+  "sample": true,
+  "lockedAt": "2026-10-31T18:00:00.000Z",
+  "question": "Will November net sales reach $17,000?",
+  "rule": "Sum paid minus refunds for all November orders. Resolve Yes at $17,000 or more.",
+  "due": "2026-12-01",
+  "forecasts": [
+    {
+      "name": "Growth",
+      "probability": 75,
+      "evidence": "October net sales were $15,200. A larger order pipeline could lift the total.",
+      "counter": "Reconsider if November payments stay below $17,000."
+    },
+    {
+      "name": "Operations",
+      "probability": 35,
+      "evidence": "Crossing the threshold requires $1,800 more than October. Refunds may absorb the gain.",
+      "counter": "Reconsider if payments pass $19,000 and refunds stay below $2,000."
+    }
+  ],
+  "commitment": "6d41c155d83df1a46421457d6442e12194f6db9f76a3fc544806e6145f70b8e6"
+}
