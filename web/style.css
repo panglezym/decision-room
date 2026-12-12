@@ -1,2 +1,29 @@
 #room h2{font-size:30px;margin:8px 0}.prob{font:700 36px/1.2 var(--mono);letter-spacing:-2px;color:var(--g)}.case:nth-child(2) .prob{color:var(--gold)}.case:nth-child(2) .bar i{background:#dfa446}.case .bar{height:13px}.case p{font-size:14px}.case h3{font-size:19px}.case{padding:20px}.score{font:700 21px var(--mono)}.settle{border-top:1px dashed var(--edge);padding-top:17px}.settle input,.probability{flex:1;min-width:170px}.sub{font-size:14px;color:var(--ink2)}.stamp{font:12px var(--mono);color:var(--ink2)}#room .split{gap:16px}#room textarea{min-height:80px}.result{background:var(--mint);padding:15px 18px;border-radius:7px}.result p{margin-top:5px}.case label{display:block}.case .label{margin-bottom:4px}
 @media(max-width:690px){#room h2{font-size:24px}.case{padding:14px}.toolbar button{font-size:11px}.settle input{flex-basis:100%}}
+
+header { height:auto; min-height:72px; flex-wrap:wrap; padding-block:10px; }
+header nav { margin-left:auto }
+.visit,.visit-more { display:flex; gap:14px; align-items:center; flex-wrap:wrap; font:600 13px/1.4 var(--mono) }
+.visit { margin-left:8px; padding-left:18px; border-left:1px solid var(--edge) }
+.visit a,.visit-more a { color:var(--g); text-decoration:none; padding-block:9px }
+.visit a:hover,.visit-more a:hover { text-decoration:underline; text-underline-offset:4px }
+.visit .author { color:var(--ink) }
+.visit-more { border-top:1px dashed var(--edge); padding:10px 0; margin:0 40px; justify-content:space-between; gap:0 18px }
+@media(max-width:850px){
+  .visit-more { margin-inline:20px }
+  header { gap:4px 8px }
+  .visit { margin:0 0 0 auto; padding:0; border:0; gap:12px }
+  .visit a { font-size:12px }
+  .brand { font-size:16px }
+}
+@media(max-width:760px){
+  header { min-height:58px; padding-block:4px 10px }
+  header nav { width:100%; order:3; margin:0; justify-content:flex-end }
+  header nav button:first-child { margin-right:auto }
+  .visit-more { font-size:12px; margin-inline:14px }
+}
+@media(max-width:400px){
+  header .brand { font-size:14px }
+  .visit { gap:8px }
+  .visit a { font-size:11px }
+}

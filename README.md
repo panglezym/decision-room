@@ -2,7 +2,7 @@
 
 Put two probability forecasts on the record. Agree on the resolution rule, name evidence that could change each view, and score the outcome when it arrives.
 
-**[Live demo](https://panglezym.github.io/decision-room/)** · [Download offline](https://github.com/panglezym/decision-room/releases/download/v0.1.0/decision-room.html) · [Example record](examples/locked.json)
+**[Live demo](https://panglezym.github.io/decision-room/)** · [Download offline](https://github.com/panglezym/decision-room/releases/download/v0.1.1/decision-room.html) · [Example record](examples/locked.json)
 
 ![Two forecasts about the same sales target with evidence and counterarguments](docs/preview.png)
 
@@ -44,3 +44,7 @@ Run `node --test tests/*.test.js` to check timing, evidence, scoring and file in
 ## License
 
 Source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). Commercial use requires separate permission from [panglezym](https://github.com/panglezym). [Request a commercial license](https://github.com/panglezym/decision-room/issues/new?title=Commercial%20license%20inquiry) with a brief, non-confidential description of the intended use.
+
+## More from the same author
+
+[See the sales data](https://panglezym.github.io/ask-my-data/) · [Follow @panglezym on GitHub](https://github.com/panglezym)
